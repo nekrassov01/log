@@ -1,6 +1,6 @@
 module github.com/nekrassov01/log
 
-go 1.27.0
+go 1.26.0
 
 require (
 	github.com/mattn/go-colorable v0.1.16
