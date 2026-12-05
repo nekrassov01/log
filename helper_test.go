@@ -144,6 +144,9 @@ func setupPipeOutput(t *testing.T) (*os.File, *os.File) {
 // testDefaultStyle records the public default independently of DefaultStyle.
 func testDefaultStyle() *Style {
 	return &Style{
+		time: TimeStyle{
+			Color: NewColor(CodeBold),
+		},
 		level: map[slog.Level]LevelStyle{
 			slog.LevelDebug: {
 				Color: NewColor(38, 2, 95, 95, 255, CodeBold),
