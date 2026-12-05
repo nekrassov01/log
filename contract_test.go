@@ -12,6 +12,24 @@ import (
 	"time"
 )
 
+func TestCLIHandler_AttrReplacerIgnoresZeroAttrs(t *testing.T) {
+	buf := &bytes.Buffer{}
+	logger := slog.New(NewCLIHandler(buf, WithAttrReplacer(func(_ []string, attr slog.Attr) slog.Attr {
+		if attr.Equal(slog.Attr{}) {
+			return slog.Bool("unexpected", true)
+		}
+		if attr.Key == "drop" {
+			return slog.Attr{}
+		}
+		return attr
+	})))
+	drop := slog.Int("drop", 1)
+	group := slog.Group("group", slog.Attr{}, slog.Int("keep", 2))
+	logger.LogAttrs(t.Context(), slog.LevelInfo, "record", slog.Attr{}, drop, group)
+	logger.With(slog.Attr{}, drop, group).Info("cached")
+	assertBytes(t, buf.Bytes(), "INF record group.keep=2\nINF cached group.keep=2\n", "output")
+}
+
 // TestCLIHandler_Nonterminal checks that terminal detection disables configured
 // colors in both cached and per-record output through the public handler API.
 func TestCLIHandler_Nonterminal(t *testing.T) {
