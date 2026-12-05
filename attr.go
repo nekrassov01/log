@@ -6,9 +6,9 @@ import "log/slog"
 // It does not receive the built-in time, level, source, label, or message.
 // Ordinary attributes with those names are still passed to the replacer.
 //
-// [slog.LogValuer] values are resolved before and after the call. Returning a
-// zero [slog.Attr] removes the attribute. If the result is a group, its children
-// are traversed and each non-group child is passed to the replacer.
+// [slog.LogValuer] values are resolved before and after the call. Zero attributes
+// are skipped before replacement. Returning a zero [slog.Attr] removes the
+// attribute. If the result is a group, its children are traversed in the same way.
 //
 // The groups slice contains the original enclosing group names, outermost first.
 // The replacer must not modify or retain this slice. Empty group names are omitted.
@@ -40,6 +40,9 @@ func (o *attrState) resolve(attr slog.Attr, replacer AttrReplacer, yield func(sl
 		kind = attr.Value.Kind()
 	}
 	if replacer != nil && kind != slog.KindGroup {
+		if kind == slog.KindAny && attr.Key == "" && attr.Value.Any() == nil {
+			return
+		}
 		attr = replacer(o.groups, attr)
 		kind = attr.Value.Kind()
 		if kind == slog.KindLogValuer {
