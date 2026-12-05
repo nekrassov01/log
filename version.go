@@ -1,4 +1,4 @@
 package log
 
 // Version is the version of this package.
-const Version = "0.0.4"
+const Version = "0.0.5"
