@@ -394,6 +394,24 @@ func TestCLIHandler_Handle(t *testing.T) {
 			},
 		},
 		{
+			name: "bold timestamp",
+			fields: fields{
+				writer: &writer{
+					w: &testWriter{},
+				},
+				config: testConfig(true, WithTime()),
+			},
+			args: args{
+				record: testRecord(testTime(), slog.LevelInfo, "message", 0),
+			},
+			want: want{
+				val: "\x1b[1m1970-01-01T00:00:01Z\x1b[0m \x1b[38;2;95;255;215;1mINF\x1b[0m message\n",
+				err: func(*testWriter) error {
+					return nil
+				},
+			},
+		},
+		{
 			name: "time zero omitted",
 			fields: fields{
 				writer: &writer{

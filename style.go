@@ -33,12 +33,15 @@ func NewStyle(opts ...StyleOption) *Style {
 	return style
 }
 
-// DefaultStyle returns a new style with DBG, INF, WRN, and ERR level labels,
-// angle brackets around source locations, and "=" between attribute keys and values.
-// Its colors are used only for terminal output.
+// DefaultStyle returns a new style with bold timestamps, DBG, INF, WRN, and ERR
+// level labels, angle brackets around source locations, and "=" between attribute
+// keys and values. Its ANSI styling is used only for terminal output.
 func DefaultStyle() *Style {
 	affixColor := NewColor(CodeFgHiBlack)
 	return &Style{
+		time: TimeStyle{
+			Color: NewColor(CodeBold),
+		},
 		level: map[slog.Level]LevelStyle{
 			slog.LevelDebug: {
 				Color: NewColor(38, 2, 95, 95, 255, CodeBold),
