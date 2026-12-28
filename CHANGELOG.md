@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.0.6](https://github.com/nekrassov01/log/compare/v0.0.5...v0.0.6) - 2026-12-28
+
+- Rename tagpr config by @nekrassov01 in https://github.com/nekrassov01/log/pull/26
+
 ## [v0.0.5](https://github.com/nekrassov01/log/compare/v0.0.4...v0.0.5) - 2026-12-05
 
 - Update dependencies by @nekrassov01 in https://github.com/nekrassov01/log/pull/19
